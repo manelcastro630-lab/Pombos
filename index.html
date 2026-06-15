@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoftGest Pro v4.0 - NextGen Dark Interface</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --neon-blue: #38bdf8;
+            --neon-green: #4ade80;
+            --neon-pink: #f472b6;
+            --neon-red: #f87171;
+            --macho-glow: #0284c7;
+            --femea-glow: #db2777;
+            --radius: 12px;
+            --transition: all 0.25s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); padding: 25px; min-height: 100vh; }
+        
+        .container { max-width: 1600px; margin: 0 auto; }
+        
+        /* Dashboard Header */
+        header { 
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 30px; border-radius: var(--radius);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+            border: 1px solid #334155; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 25px;
+        }
+        header h2 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px; background: linear-gradient(to right, #fff, var(--neon-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Stats Widgets */
+        .stats-bar { display: flex; gap: 15px; flex-wrap: wrap; }
+        .stat-card { background: var(--bg-card); padding: 15px 25px; border-radius: var(--radius); text-align: center; border: 1px solid #334155; min-width: 120px; transition: var(--transition); }
+        .stat-card:hover { transform: translateY(-3px); border-color: var(--neon-blue); }
+        .stat-card .num { font-size: 1.6rem; font-weight: 800; color: var(--neon-blue); }
+        .stat-card .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-top: 4px; }
+
+        /* Modern Navigation Sidebar/Topbar */
+        nav { background: var(--bg-card); display: flex; flex-wrap: wrap; border-radius: var(--radius); padding: 8px; border: 1px solid #334155; margin-bottom: 25px; gap: 5px; }
+        .tab-btn { padding: 14px 20px; border: none; background: transparent; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); cursor: pointer; flex: 1; min-width: 140px; text-align: center; border-radius: 8px; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .tab-btn:hover { background: #334155; color: #fff; }
+        .tab-btn.active { color: #0f172a; background: var(--neon-blue); font-weight: 700; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4); }
+
+        .tab-content { display: none; animation: slideUp 0.3s ease-in-out; }
+        .tab-content.active { display: block; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Cards e Grids modernizados */
+        .grid-2x1 { display: grid; grid-template-columns: 1fr 2.2fr; gap: 25px; }
+        @media (max-width: 1000px) { .grid-2x1 { grid-template-columns: 1fr; } }
+
+        .card { background: var(--bg-card); border-radius: var(--radius); padding: 25px; border: 1px solid #334155; margin-bottom: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+        .card h3 { margin-bottom: 20px; color: #fff; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 10px; }
+
+        /* Inputs Estilizados */
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+        .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+        label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+        input, select { background: var(--bg-input); color: #fff; padding: 12px; border: 1px solid #475569; border-radius: 8px; font-size: 0.9rem; transition: var(--transition); }
+        input:focus, select:focus { outline: none; border-color: var(--neon-blue); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+        input[readonly] { background: #1e293b; color: var(--text-muted); cursor: not-allowed; }
+        input[type="file"] { padding: 8px; font-size: 0.8rem; }
+
+        /* Botões Estilo Cyber */
+        .btn { padding: 12px 20px; border: none; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: var(--transition); color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px; }
+        .btn-primary { background: var(--neon-blue); } .btn-primary:hover { background: #7dd3fc; transform: translateY(-1px); }
+        .btn-success { background: var(--neon-green); } .btn-success:hover { background: #86efac; transform: translateY(-1px); }
+        .btn-danger { background: var(--neon-red); color: white; } .btn-danger:hover { background: #fca5a5; color: #0f172a; }
+
+        /* Listas e Tabelas */
+        .search-container { position: relative; margin-bottom: 20px; }
+        .search-container input { width: 100%; padding: 12px 15px 12px 45px; border-radius: 50px; background: #1e293b; border-color: #475569; }
+        .search-container .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th { background: #0f172a; color: var(--text-muted); padding: 14px; font-weight: 600; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.5px; border-bottom: 2px solid #334155; }
+        td { padding: 14px; border-bottom: 1px solid #334155; background: rgba(30, 41, 59, 0.5); }
+        tr:hover td { background: rgba(51, 65, 85, 0.3); }
+
+        /* Fotos e Badges Redesenhadas */
+        .thumb-pombo { width: 45px; height: 45px; border-radius: 10px; object-fit: cover; border: 2px solid #475569; background: #0f172a; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+        .badge.macho { background: rgba(2, 132, 199, 0.2); color: #38bdf8; border: 1px solid rgba(2, 132, 199, 0.5); }
+        .badge.femea { background: rgba(219, 39, 119, 0.2); color: #f472b6; border: 1px solid rgba(219, 39, 119, 0.5); }
+
+        /* ÁRVORE DE PEDIGREE PREMIUM (NEON GLOW) */
+        .pedigree-board { overflow-x: auto; background: #0f172a; padding: 25px; border-radius: var(--radius); border: 1px solid #334155; }
+        .tree-scroll-container { display: flex; gap: 30px; width: max-content; padding: 10px 0; }
+        .tree-column { display: flex; flex-direction: column; justify-content: space-around; gap: 15px; width: 240px; }
+        .tree-column h4 { text-align: center; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); border-bottom: 1px solid #334155; padding-bottom: 8px; }
+        
+        .node-card { background: var(--bg-card); border: 1px solid #334155; border-radius: 10px; padding: 12px; min-height: 95px; display: flex; flex-direction: column; justify-content: center; cursor: pointer; transition: var(--transition); position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .node-card:hover { transform: scale(1.04); border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(56, 189, 248, 0.2); }
+        .node-card.M { border-left: 5px solid #0ea5e9; }
+        .node-card.F { border-left: 5px solid #ec4899; }
+        .node-card.empty { border-left: 5px dashed #64748b; background: rgba(30, 41, 59, 0.3); color: var(--text-muted); font-style: italic; min-height: 75px; }
+        
+        .node-content { display: flex; gap: 10px; align-items: center; width: 100%; }
+        .pedigree-thumb { width: 45px; height: 45px; border-radius: 8px; object-fit: cover; border: 1px solid #475569; background: #0f172a; }
+        .node-info { flex: 1; min-width: 0; }
+        .node-anilha { font-weight: 700; color: #fff; font-size: 0.85rem; letter-spacing: -0.2px; }
+        .node-nome { color: var(--text-muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 2px 0; font-size: 0.75rem; }
+        .node-detalhe { color: var(--neon-blue); font-size: 0.65rem; font-weight: 600; }
+        .edit-badge { position: absolute; right: 8px; top: 8px; font-size: 0.6rem; background: #334155; color: var(--neon-blue); padding: 2px 6px; border-radius: 4px; display: none; text-transform: uppercase; font-weight: bold; }
+        .node-card:hover .edit-badge { display: block; }
+
+        .gen-5 .node-card, .gen-6 .node-card { min-height: 60px; padding: 8px; }
+        .gen-5 .pedigree-thumb, .gen-6 .pedigree-thumb { display: none; }
+        .gen-6 .node-nome { display: none; }
+
+        /* Janela Modal Cyber */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(5px); justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: var(--bg-card); padding: 30px; border-radius: var(--radius); max-width: 450px; width: 100%; border: 1px solid #475569; box-shadow: 0 20px 40px rgba(0,0,0,0.5); animation: modalGlow 0.3s ease; }
+        @keyframes modalGlow { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <h2>LoftGest Pro <span style="font-size: 0.9rem; color: var(--neon-blue); font-weight: 400; letter-spacing: 0;">v4.0 Edition</span></h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Painel Tático & Análise de Linhagem</p>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-card"><div class="num" id="statTotal">0</div><div class="label">Efetivos</div></div>
+            <div class="stat-card"><div class="num" id="statCasais">0</div><div class="label">Casais</div></div>
+            <div class="stat-card"><div class="num" id="statSaude">0</div><div class="label">Clínica</div></div>
+        </div>
+    </header>
+
+    <nav>
+        <button class="tab-btn active" onclick="openTab('pombos-tab')">🕊️ Colónia</button>
+        <button class="tab-btn" onclick="openTab('casais-tab')">🥚 Casais</button>
+        <button class="tab-btn" onclick="openTab('provas-tab')">🏆 Concursos</button>
+        <button class="tab-btn" onclick="openTab('saude-tab')">🩺 Livro Sanitário</button>
+        <button class="tab-btn" onclick="openTab('pedigree-tab')">📊 Árvore Genética</button>
+    </nav>
+
+    <!-- COLÓNIA -->
+    <div id="pombos-tab" class="tab-content active">
+        <div class="grid-2x1">
+            <div class="card">
+                <h3>➕ Inserir Novo Pombo</h3>
+                <form id="pomboForm" onsubmit="savePombo(event)">
+                    <div class="form-group"><label>Anilha Oficial</label><input type="text" id="pAnilha" placeholder="Ex: PT-2026-123456" oninput="autoDetectAno()" required></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Ano</label><input type="text" id="pAno" readonly></div>
+                        <div class="form-group"><label>Sexo</label><select id="pSexo"><option value="M">Macho</option><option value="F">Fêmea</option></select></div>
+                    </div>
+                    <div class="form-group"><label>Nome / Linhagem</label><input type="text" id="pNome" placeholder="Ex: Janssen Base"></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Pai</label><input type="text" id="pPai" placeholder="Anilha do Pai"></div>
+                        <div class="form-group"><label>Mãe</label><input type="text" id="pMae" placeholder="Anilha da Mãe"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Foto da Ave</label>
+                        <input type="file" id="pFoto" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%">Gravar Registo</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3>🔍 Inventário da Colónia</h3>
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="pomboSearchInput" oninput="filtrarPombos()" placeholder="Filtrar por qualquer campo...">
+                </div>
+                <div class="table-wrapper">
+                    <table id="pombosTable">
+                        <thead><tr><th>Visual</th><th>Anilha</th><th>Linhagem / Nome</th><th>Ano</th><th>Sexo</th><th>Ação</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CRIAÇÃO -->
+    <div id="casais-tab" class="tab-content">
+        <div class="grid-2x1">
+            <div class="card">
+                <h3>🥚 Novo Acasalamento</h3>
+                <form id="casalForm" onsubmit="saveCasal(event)">
+                    <div class="form-group"><label>Gaiola / Ninho</label><input type="number" id="cGaiola" required></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Macho ♂️</label><input type="text" id="cMacho" required></div>
+                        <div class="form-group"><label>Fêmea ♀️</label><input type="text" id="cFemea" required></div>
+                    </div>
+                    <div class="form-group"><label>Data da Postura</label><input type="date" id="cData" required></div>
+                    <button type="submit" class="btn btn-success" style="width:100%">Unir Casal</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3>📅 Calendário de Eclosões</h3>
+                <div class="table-wrapper">
+                    <table id="casaisTable">
+                        <thead><tr><th>Ninho</th><th>Macho</th><th>Fêmea</th><th>Postura</th><th>Previsão Nascimento</th><th>Ação</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONCURSOS -->
+    <div id="provas-tab" class="tab-content">
+        <div class="grid-2x1">
+            <div class="card">
+                <h3>🏁 Registo de Solta</h3>
+                <form id="provaForm" onsubmit="saveProva(event)">
+                    <div class="form-group"><label>Anilha</label><input type="text" id="vAnilha" required></div>
+                    <div class="form-group"><label>Local de Solta</label><input type="text" id="vSolta" value="Badajoz" required></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Hora Constatação</label><input type="time" id="vHora" step="1" required></div>
+                        <div class="form-group"><label>Distância (M)</label><input type="number" id="vDist" value="315000" required></div>
+                    </div>
+                    <div class="form-group"><label>Tempo de Voo (Seg)</label><input type="number" id="vTempo" value="9450" required></div>
+                    <button type="submit" class="btn btn-primary" style="width:100%">Computar Velocidade</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3>📈 Métricas de Performance</h3>
+                <div class="table-wrapper">
+                    <table id="provasTable">
+                        <thead><tr><th>Anilha</th><th>Concurso</th><th>Hora</th><th>Distância</th><th>Velocidade Média</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIVRO SANITÁRIO -->
+    <div id="saude-tab" class="tab-content">
+        <div class="grid-2x1">
+            <div class="card">
+                <h3>🩺 Diagnóstico / Vacina</h3>
+                <form id="saudeForm" onsubmit="saveSaude(event)">
+                    <div class="form-group"><label>Alvo (Anilha ou Grupo)</label><input type="text" id="sAlvo" required></div>
+                    <div class="form-group"><label>Patologia / Profilaxia</label><input type="text" id="sDoenca" required></div>
+                    <div class="form-group"><label>Terapêutica / Produto</label><input type="text" id="sMedicamento" required></div>
+                    <button type="submit" class="btn btn-danger" style="width:100%">Inserir Ficha</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3>📋 Estado Sanitário Global</h3>
+                <div class="table-wrapper">
+                    <table id="saudeTable">
+                        <thead><tr><th>Alvo</th><th>Histórico</th><th>Tratamento</th><th>Estado</th><th>Ações</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PEDIGREE 6 GERAÇÕES -->
+    <div id="pedigree-tab" class="tab-content">
+        <div class="card">
+            <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                <label style="margin:0; font-size: 0.9rem;"><strong>Selecionar Ave Alvo:</strong></label>
+                <select id="pedigreeSelect" style="width: auto; min-width: 280px; background: #0f172a;" onchange="build6GTree()"></select>
+                <span style="font-size:0.8rem; color: var(--text-muted);">⚡ Clique em qualquer bloco para expandir ou anexar fotos diretamente na árvore.</span>
+            </div>
+        </div>
+        
+        <div class="pedigree-board">
+            <div class="tree-scroll-container" id="pedigreeContainer"></div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL COM INPUT DE FOTO -->
+<div id="pedigreeModal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle" style="border-left: 4px solid var(--neon-blue); padding-left:10px;">Atualizar Ascendente</h3>
+        <form id="modalForm" onsubmit="saveFamiliarFromTree(event)">
+            <input type="hidden" id="modalNodeId">
+            
+            <div class="form-group">
+                <label>Anilha Oficial</label>
+                <input type="text" id="mAnilha" required>
+            </div>
+            <div class="form-group">
+                <label>Nome / Linhagem</label>
+                <input type="text" id="mNome">
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Ano</label><input type="text" id="mAno"></div>
+                <div class="form-group">
+                    <label>Sexo</label>
+                    <select id="mSexo"><option value="M">Macho</option><option value="F">Fêmea</option></select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Carregar Foto</label>
+                <input type="file" id="mFoto" accept="image/*">
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button type="button" class="btn btn-danger" style="flex:1;" onclick="closeModal()">Sair</button>
+                <button type="submit" class="btn btn-success" style="flex:1;">Salvar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let DATA = {
+        pombos: JSON.parse(localStorage.getItem('lg_pombos')) || {},
+        casais: JSON.parse(localStorage.getItem('lg_casais')) || [],
+        provas: JSON.parse(localStorage.getItem('lg_provas')) || [],
+        saude: JSON.parse(localStorage.getItem('lg_saude')) || []
+    };
+
+    let CURRENT_FLAT_TREE = new Array(64);
+
+    function sync() {
+        localStorage.setItem('lg_pombos', JSON.stringify(DATA.pombos));
+        localStorage.setItem('lg_casais', JSON.stringify(DATA.casais));
+        localStorage.setItem('lg_provas', JSON.stringify(DATA.provas));
+        localStorage.setItem('lg_saude', JSON.stringify(DATA.saude));
+        renderAll();
+    }
+
+    function openTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+        if(tabId === 'pedigree-tab') { updatePedigreeSelect(); build6GTree(); }
+    }
+
+    function autoDetectAno() {
+        const val = document.getElementById('pAnilha').value;
+        const match = val.match(/-(19\d{2}|20\d{2})-/);
+        document.getElementById('pAno').value = match ? match[1] : '';
+    }
+
+    function filtrarPombos() {
+        const termo = document.getElementById('pomboSearchInput').value.toLowerCase();
+        document.querySelectorAll('#pombosTable tbody tr').forEach(tr => {
+            tr.style.display = tr.textContent.toLowerCase().includes(termo) ? '' : 'none';
+        });
+    }
+
+    function fileToBase64(file, callback) {
+        if (!file) { callback(null); return; }
+        const reader = new FileReader();
+        reader.onloadend = function() { callback(reader.result); };
+        reader.readAsDataURL(file);
+    }
+
+    function savePombo(e) {
+        e.preventDefault();
+        const anilha = document.getElementById('pAnilha').value.trim().toUpperCase();
+        const fileInput = document.getElementById('pFoto').files[0];
+
+        fileToBase64(fileInput, function(base64Image) {
+            DATA.pombos[anilha] = {
+                nome: document.getElementById('pNome').value || "Sem Nome",
+                ano: document.getElementById('pAno').value || "N/D",
+                sexo: document.getElementById('pSexo').value,
+                pai: document.getElementById('pPai').value.trim().toUpperCase() || null,
+                mae: document.getElementById('pMae').value.trim().toUpperCase() || null,
+                foto: base64Image || (DATA.pombos[anilha] ? DATA.pombos[anilha].foto : null)
+            };
+            document.getElementById('pomboForm').reset();
+            sync();
+        });
+    }
+
+    function deletePombo(anilha) { delete DATA.pombos[anilha]; sync(); }
+
+    function saveCasal(e) {
+        e.preventDefault();
+        const dt = document.getElementById('cData').value;
+        let ecl = new Date(dt); ecl.setDate(ecl.getDate() + 18);
+        DATA.casais.push({
+            gaiola: document.getElementById('cGaiola').value, macho: document.getElementById('cMacho').value.toUpperCase(),
+            femea: document.getElementById('cFemea').value.toUpperCase(), postura: dt, eclosao: ecl.toISOString().split('T')[0]
+        });
+        document.getElementById('casalForm').reset(); sync();
+    }
+    function deleteCasal(i) { DATA.casais.splice(i, 1); sync(); }
+
+    function saveProva(e) {
+        e.preventDefault();
+        const dist = parseFloat(document.getElementById('vDist').value);
+        const tempo = parseFloat(document.getElementById('vTempo').value);
+        DATA.provas.push({
+            anilha: document.getElementById('vAnilha').value.toUpperCase(), solta: document.getElementById('vSolta').value,
+            hora: document.getElementById('vHora').value, dist: (dist/1000).toFixed(1) + " KM", vel: ((dist / tempo) * 60).toFixed(2) + " m/m"
+        });
+        document.getElementById('provaForm').reset(); sync();
+    }
+
+    function saveSaude(e) {
+        e.preventDefault();
+        DATA.saude.push({ alvo: document.getElementById('sAlvo').value.toUpperCase(), doenca: document.getElementById('sDoenca').value, med: document.getElementById('sMedicamento').value, estado: 'Ativo' });
+        document.getElementById('saudeForm').reset(); sync();
+    }
+    function alternarSaude(i) { DATA.saude[i].estado = DATA.saude[i].estado === 'Ativo' ? 'Concluído' : 'Ativo'; sync(); }
+
+    function renderAll() {
+        document.getElementById('statTotal').innerText = Object.keys(DATA.pombos).length;
+        document.getElementById('statCasais').innerText = DATA.casais.length;
+        document.getElementById('statSaude').innerText = DATA.saude.filter(s => s.estado === 'Ativo').length;
+
+        const pBody = document.querySelector('#pombosTable tbody'); pBody.innerHTML = '';
+        Object.keys(DATA.pombos).forEach(anilha => {
+            const p = DATA.pombos[anilha];
+            const imgSrc = p.foto ? p.foto : 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23475569" d="M12 2a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0 12c-4.42 0-8 2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5z"/></svg>';
+            
+            pBody.innerHTML += `<tr>
+                <td><img src="${imgSrc}" class="thumb-pombo"></td>
+                <td><strong style="color:var(--neon-blue)">${anilha}</strong></td>
+                <td>${p.nome}</td>
+                <td>${p.ano}</td>
+                <td><span class="badge ${p.sexo === 'M' ? 'macho' : 'femea'}">${p.sexo === 'M' ? '♂ Macho' : '♀ Fêmea'}</span></td>
+                <td><button class="btn btn-danger" style="padding:4px 10px; font-size:0.7rem" onclick="deletePombo('${anilha}')">Remover</button></td>
+            </tr>`;
+        });
+        filtrarPombos();
+
+        const cBody = document.querySelector('#casaisTable tbody'); cBody.innerHTML = '';
+        DATA.casais.forEach((c, idx) => { cBody.innerHTML += `<tr><td>Ninho ${c.gaiola}</td><td>♂️ ${c.macho}</td><td>♀️ ${c.femea}</td><td>${c.postura}</td><td><strong style="color:var(--neon-green)">${c.eclosao}</strong></td><td><button class="btn btn-danger" style="padding:4px 10px; font-size:0.7rem" onclick="deleteCasal(${idx})">X</button></td></tr>`; });
+
+        const vBody = document.querySelector('#provasTable tbody'); vBody.innerHTML = '';
+        DATA.provas.forEach(v => { vBody.innerHTML += `<tr><td>${v.anilha}</td><td>${v.solta}</td><td>${v.hora}</td><td>${v.dist}</td><td><strong style="color:var(--neon-blue)">${v.vel}</strong></td></tr>`; });
+
+        const sBody = document.querySelector('#saudeTable tbody'); sBody.innerHTML = '';
+        DATA.saude.forEach((s, idx) => { sBody.innerHTML += `<tr><td>${s.alvo}</td><td>${s.doenca}</td><td>${s.med}</td><td><span class="badge ${s.estado === 'Ativo' ? 'femea' : 'macho'}">${s.estado}</span></td><td><button class="btn btn-primary" style="padding:4px 10px; font-size:0.7rem" onclick="alternarSaude(${idx})">Mudar</button></td></tr>`; });
+    }
+
+    function updatePedigreeSelect() {
+        const select = document.getElementById('pedigreeSelect');
+        const currentVal = select.value;
+        select.innerHTML = '';
+        Object.keys(DATA.pombos).forEach(anilha => {
+            select.innerHTML += `<option value="${anilha}">${anilha} - ${DATA.pombos[anilha].nome}</option>`;
+        });
+        if(currentVal && DATA.pombos[currentVal]) select.value = currentVal;
+    }
+
+    function build6GTree() {
+        const alvo = document.getElementById('pedigreeSelect').value;
+        const container = document.getElementById('pedigreeContainer');
+        container.innerHTML = '';
+        if(!alvo) return;
+
+        CURRENT_FLAT_TREE = new Array(64);
+        if(DATA.pombos[alvo]) CURRENT_FLAT_TREE[1] = { anilha: alvo, ...DATA.pombos[alvo] };
+
+        for(let i = 1; i <= 31; i++) {
+            if(CURRENT_FLAT_TREE[i]) {
+                const paiAnilha = CURRENT_FLAT_TREE[i].pai;
+                const maeAnilha = CURRENT_FLAT_TREE[i].mae;
+                const sexoDoNo = i % 2 === 0 ? 'M' : 'F';
+
+                if(paiAnilha) {
+                    CURRENT_FLAT_TREE[i * 2] = DATA.pombos[paiAnilha] ? { anilha: paiAnilha, ...DATA.pombos[paiAnilha] } : { anilha: paiAnilha, nome: "Não Registado", ano: "?", sexo: "M", foto: null };
+                }
+                if(maeAnilha) {
+                    CURRENT_FLAT_TREE[i * 2 + 1] = DATA.pombos[maeAnilha] ? { anilha: maeAnilha, ...DATA.pombos[maeAnilha] } : { anilha: maeAnilha, nome: "Não Registada", ano: "?", sexo: "F", foto: null };
+                }
+            }
+        }
+
+        for (let g = 1; g <= 6; g++) {
+            const col = document.createElement('div');
+            col.className = `tree-column gen-${g}`;
+            col.innerHTML = `<h4>Geração ${g}</h4>`;
+            const start = Math.pow(2, g - 1);
+            const end = Math.pow(2, g) - 1;
+
+            for(let id = start; id <= end; id++) {
+                const node = CURRENT_FLAT_TREE[id];
+                const card = document.createElement('div');
+                const presumivelSexo = id % 2 === 0 ? 'M' : 'F';
+
+                if(node) {
+                    card.className = `node-card ${node.sexo || presumivelSexo}`;
+                    const defImg = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23475569" d="M12 2a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0 12c-4.42 0-8 2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5z"/></svg>';
+                    const imgSrc = node.foto ? node.foto : defImg;
+
+                    card.innerHTML = `
+                        <div class="node-content">
+                            <img src="${imgSrc}" class="pedigree-thumb">
+                            <div class="node-info">
+                                <div class="node-anilha">${node.anilha}</div>
+                                <div class="node-nome">${node.nome}</div>
+                                <div class="node-detalhe">Ano: ${node.ano}</div>
+                            </div>
+                        </div>
+                        <div class="edit-badge">⚙️ Alterar</div>`;
+                    card.onclick = () => openFamiliarModal(id, node.anilha, node.sexo || presumivelSexo);
+                } else {
+                    card.className = 'node-card empty';
+                    card.innerHTML = `<div>+ Inserir ${presumivelSexo === 'M' ? 'Pai' : 'Mãe'}</div>`;
+                    card.onclick = () => openFamiliarModal(id, '', presumivelSexo);
+                }
+                col.appendChild(card);
+            }
+            container.appendChild(col);
+        }
+    }
+
+    function openFamiliarModal(nodeId, anilha, sexo) {
+        document.getElementById('pedigreeModal').style.display = 'flex';
+        document.getElementById('modalNodeId').value = nodeId;
+        document.getElementById('mAnilha').value = anilha;
+        document.getElementById('mSexo').value = sexo;
+        document.getElementById('mFoto').value = ''; 
+        
+        if(anilha && DATA.pombos[anilha]) {
+            document.getElementById('modalTitle').innerText = "Modificar Ficha";
+            document.getElementById('mNome').value = DATA.pombos[anilha].nome;
+            document.getElementById('mAno').value = DATA.pombos[anilha].ano;
+            document.getElementById('mAnilha').readOnly = true;
+        } else {
+            document.getElementById('modalTitle').innerText = "Vincular Ascendente";
+            document.getElementById('mNome').value = '';
+            document.getElementById('mAno').value = '';
+            document.getElementById('mAnilha').readOnly = false;
+        }
+    }
+
+    function closeModal() { document.getElementById('pedigreeModal').style.display = 'none'; }
+
+    function saveFamiliarFromTree(e) {
+        e.preventDefault();
+        const nodeId = parseInt(document.getElementById('modalNodeId').value);
+        const anilha = document.getElementById('mAnilha').value.trim().toUpperCase();
+        const nome = document.getElementById('mNome').value || "Familiar Antigo";
+        const ano = document.getElementById('mAno').value || "N/D";
+        const sexo = document.getElementById('mSexo').value;
+        const fileInput = document.getElementById('mFoto').files[0];
+
+        fileToBase64(fileInput, function(base64Image) {
+            if (!DATA.pombos[anilha]) {
+                DATA.pombos[anilha] = { nome: nome, ano: ano, sexo: sexo, pai: null, mae: null, foto: base64Image };
+            } else {
+                DATA.pombos[anilha].nome = nome;
+                DATA.pombos[anilha].ano = ano;
+                DATA.pombos[anilha].sexo = sexo;
+                if(base64Image) DATA.pombos[anilha].foto = base64Image;
+            }
+
+            if (nodeId > 1) {
+                const paiId = Math.floor(nodeId / 2);
+                const filhoAnilha = CURRENT_FLAT_TREE[paiId].anilha;
+                
+                if (DATA.pombos[filhoAnilha]) {
+                    if (nodeId % 2 === 0) {
+                        DATA.pombos[filhoAnilha].pai = anilha;
+                    } else {
+                        DATA.pombos[filhoAnilha].mae = anilha;
+                    }
+                }
+            }
+
+            closeModal();
+            sync();
+            build6GTree();
+        });
+    }
+
+    window.onload = () => { sync(); };
+</script>
+</body>
+</html>
